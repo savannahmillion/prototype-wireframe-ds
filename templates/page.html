@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page title — Product name (prototype)</title>
+  <!-- Adjust the path to wherever the design system lives -->
+  <link rel="stylesheet" href="../css/wireframe.css">
+</head>
+<body>
+  <!-- 1. Prototype banner: always first -->
+  <div class="wf-prototype-banner" role="region" aria-label="Prototype notice">
+    <div class="wf-container wf-prototype-banner__inner">
+      <span class="wf-icon" aria-hidden="true">construction</span>
+      <p class="wf-prototype-banner__text"><strong>This is a prototype.</strong> All data is fictional, and these designs are not final.</p>
+    </div>
+  </div>
+
+  <a class="wf-skip-link" href="#main">Skip to main content</a>
+
+  <!-- 2. Header -->
+  <header class="wf-header">
+    <div class="wf-container wf-header__inner">
+      <a class="wf-header__brand" href="#">
+        <span class="wf-header__logo" aria-hidden="true"></span>
+        Product name
+      </a>
+      <nav class="wf-header__nav" aria-label="Main">
+        <ul class="wf-nav">
+          <li><a class="wf-nav__link" href="#" aria-current="page">Dashboard</a></li>
+          <li><a class="wf-nav__link" href="#">Appointments</a></li>
+          <li><a class="wf-nav__link" href="#">Help</a></li>
+        </ul>
+      </nav>
+      <div class="wf-header__actions">
+        <a class="wf-button wf-button--outline wf-button--sm" href="#">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Page content -->
+  <main id="main" class="wf-container" style="padding-block: var(--wf-space-10)">
+    <h1>Page title</h1>
+    <p class="wf-lead">One sentence about what this page is for.</p>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="wf-footer">
+    <div class="wf-container">
+      <div class="wf-footer__grid">
+        <div class="wf-footer__about">
+          <p class="wf-footer__heading">Example Organization</p>
+          <p>123 Placeholder Street<br>Anytown, ST 00000</p>
+        </div>
+        <div>
+          <p class="wf-footer__heading">Help</p>
+          <ul class="wf-footer__links">
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wf-footer__bottom">
+        <p>© 2026 Example Organization. Fictional, for prototype testing only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/wireframe.js" defer></script>
+</body>
+</html>

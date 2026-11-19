@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe Design System — Preview</title>
+  <link rel="stylesheet" href="css/wireframe.css">
+  <link rel="stylesheet" href="preview/preview.css">
+</head>
+<body>
+<a class="wf-skip-link" href="#main">Skip to main content</a>
+
+<div class="pv-layout">
+  <nav class="pv-sidebar" aria-label="Preview sections">
+    <p class="pv-sidebar__title"><strong>Wireframe DS</strong></p>
+    <p class="wf-overline">Foundations</p>
+    <ul>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#type">Typography</a></li>
+      <li><a href="#spacing">Spacing &amp; sizing</a></li>
+      <li><a href="#icons">Icons</a></li>
+    </ul>
+    <p class="wf-overline">Page chrome</p>
+    <ul>
+      <li><a href="#banner">Prototype banner</a></li>
+      <li><a href="#header">Header</a></li>
+      <li><a href="#footer">Footer</a></li>
+    </ul>
+    <p class="wf-overline">Components</p>
+    <ul>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#inputs">Text inputs</a></li>
+      <li><a href="#choices">Checkboxes &amp; radios</a></li>
+      <li><a href="#date">Date picker</a></li>
+      <li><a href="#search">Search</a></li>
+      <li><a href="#dropdown">Dropdowns</a></li>
+      <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#placeholder">Placeholder</a></li>
+    </ul>
+  </nav>
+
+  <main class="pv-main" id="main">
+    <header>
+      <p class="wf-overline">v0.1 · first pass</p>
+      <h1 class="wf-display">Wireframe Design System</h1>
+      <p class="wf-lead">A deliberately mid-fidelity kit for coded prototypes. Grayscale, plain, and accessible, so people react to the flow rather than the polish.</p>
+      <p>Link <code>css/wireframe.css</code> (and optionally <code>js/wireframe.js</code>). Every example below has a <strong>Show HTML</strong> toggle with copy-ready markup.</p>
+    </header>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="color" aria-labelledby="color-h">
+      <h2 id="color-h">Color</h2>
+      <p>Grayscale first. Blue is reserved for links and the focus ring. Red, yellow and cyan only signal status. Ratios are measured against white and update live from the tokens.</p>
+
+      <h3>Text &amp; surfaces</h3>
+      <div class="pv-swatches">
+        <div class="pv-swatch" data-swatch="--wf-color-text" data-note="Body text"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-text-secondary" data-note="Hints, descriptions"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-text-disabled" data-note="Disabled only (exempt)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-border" data-note="Form control borders"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-border-subtle" data-note="Dividers (decorative)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-bg-subtle" data-against="--wf-color-text" data-note="Subtle surface (ratio is body text on it)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-bg-muted" data-against="--wf-color-text" data-note="Muted surface (ratio is body text on it)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-action" data-note="Primary button"></div>
+      </div>
+
+      <h3>Links &amp; focus</h3>
+      <div class="pv-swatches">
+        <div class="pv-swatch" data-swatch="--wf-color-link" data-note="Hyperlinks"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-link-visited" data-note="Visited links"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-focus" data-note="Focus ring"></div>
+      </div>
+
+      <h3>Status</h3>
+      <div class="pv-swatches">
+        <div class="pv-swatch" data-swatch="--wf-color-error" data-note="Error text, borders, danger buttons"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-error-bg" data-against="--wf-color-text" data-note="Error background (ratio is body text on it)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-warning" data-note="Warning accent bar"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-warning-text" data-against="--wf-color-warning-bg" data-note="Warning icon, on warning bg"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-warning-bg" data-against="--wf-color-text" data-note="Warning background (ratio is body text on it)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-info" data-note="Info accent bar (decorative)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-info-text" data-against="--wf-color-info-bg" data-note="Info icon, on info bg"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-info-bg" data-against="--wf-color-text" data-note="Info background (ratio is body text on it)"></div>
+        <div class="pv-swatch" data-swatch="--wf-color-prototype-banner" data-against="--wf-color-text" data-note="Prototype banner (ratio is body text on it)"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="type" aria-labelledby="type-h">
+      <h2 id="type-h">Typography</h2>
+      <p>Noto Sans, bundled locally. Body is 16px at 1.5 line height, and lines cap at about 68 characters (WCAG 1.4.8). Nothing goes below 14px.</p>
+
+      <div class="pv-example" data-no-code>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>.wf-display</code><br>48 / bold</div><p class="wf-display">Book an appointment</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>h1 / .wf-h1</code><br>40 / bold</div><p class="wf-h1">Book an appointment</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>h2 / .wf-h2</code><br>32 / bold</div><p class="wf-h2">Choose a location</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>h3 / .wf-h3</code><br>24 / bold</div><p class="wf-h3">Available times this week</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>h4 / .wf-h4</code><br>20 / bold</div><p class="wf-h4">Tuesday, March 4</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>h5 / .wf-h5</code><br>18 / bold</div><p class="wf-h5">Morning</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>h6 / .wf-h6</code><br>16 / bold</div><p class="wf-h6">Before 9:00 AM</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>.wf-lead</code><br>20 / regular</div><p class="wf-lead">Pick a time that works for you. You can change it later.</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>.wf-body-lg</code><br>18 / regular</div><p class="wf-body-lg">Appointments last about 30 minutes. Bring a photo ID and your confirmation number.</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>body / .wf-body</code><br>16 / regular</div><p>Appointments last about 30 minutes. Bring a photo ID and your confirmation number. <a href="#type">Read what to bring</a>.</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>.wf-body-sm</code><br>14 / regular</div><p class="wf-body-sm">Times shown in your local time zone.</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>.wf-overline</code><br>14 / semibold caps</div><p class="wf-overline">Step 2 of 4</p></div>
+        <div class="pv-type-row"><div class="pv-type-meta"><code>code</code><br>Noto Sans Mono</div><p>Your confirmation number is <code>WF-20481</code>.</p></div>
+      </div>
+
+      <h3>Links</h3>
+      <div class="pv-example">
+        <p>A <a href="#type">default link</a>, a <a class="wf-link is-hover" href="#type">hovered link</a>, a <a class="wf-link is-focus" href="#type">focused link</a>, and a <a class="wf-link is-visited" href="#type">visited link</a>.</p>
+      </div>
+
+      <h3>Lists &amp; quotes</h3>
+      <div class="pv-example">
+        <ul>
+          <li>Photo ID</li>
+          <li>Confirmation number</li>
+          <li>Proof of address</li>
+        </ul>
+        <ol>
+          <li>Choose a location</li>
+          <li>Pick a time</li>
+          <li>Confirm details</li>
+        </ol>
+        <blockquote><p>“I wasn’t sure which location was closest to me.” — Participant 4</p></blockquote>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="spacing" aria-labelledby="spacing-h">
+      <h2 id="spacing-h">Spacing &amp; sizing</h2>
+      <p>A 4px grid. Regular controls are 44px tall (WCAG 2.5.5, AAA target size). Small controls are 32px, which passes AA (24px) but not AAA, so use them for dense tables and toolbars, not primary actions.</p>
+      <div class="pv-example" data-no-code>
+        <div class="pv-space"><code>--wf-space-1</code><span class="pv-space__bar" style="width:var(--wf-space-1)"></span>4px</div>
+        <div class="pv-space"><code>--wf-space-2</code><span class="pv-space__bar" style="width:var(--wf-space-2)"></span>8px</div>
+        <div class="pv-space"><code>--wf-space-3</code><span class="pv-space__bar" style="width:var(--wf-space-3)"></span>12px</div>
+        <div class="pv-space"><code>--wf-space-4</code><span class="pv-space__bar" style="width:var(--wf-space-4)"></span>16px</div>
+        <div class="pv-space"><code>--wf-space-6</code><span class="pv-space__bar" style="width:var(--wf-space-6)"></span>24px</div>
+        <div class="pv-space"><code>--wf-space-8</code><span class="pv-space__bar" style="width:var(--wf-space-8)"></span>32px</div>
+        <div class="pv-space"><code>--wf-space-12</code><span class="pv-space__bar" style="width:var(--wf-space-12)"></span>48px</div>
+        <div class="pv-space"><code>--wf-space-16</code><span class="pv-space__bar" style="width:var(--wf-space-16)"></span>64px</div>
+        <hr>
+        <div class="pv-space"><code>--wf-control-sm</code><span class="pv-space__bar" style="width:var(--wf-control-sm);height:var(--wf-control-sm)"></span>32px</div>
+        <div class="pv-space"><code>--wf-control-md</code><span class="pv-space__bar" style="width:var(--wf-control-md);height:var(--wf-control-md)"></span>44px</div>
+        <div class="pv-space"><code>--wf-control-lg</code><span class="pv-space__bar" style="width:var(--wf-control-lg);height:var(--wf-control-lg)"></span>56px</div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="icons" aria-labelledby="icons-h">
+      <h2 id="icons-h">Icons</h2>
+      <p>Material Symbols Outlined, bundled locally (the full set). Write the icon name as text inside <code>.wf-icon</code>. Browse names at fonts.google.com/icons. Decorative icons get <code>aria-hidden="true"</code>.</p>
+      <div class="pv-example">
+        <span class="wf-icon wf-icon--sm" aria-hidden="true">home</span>
+        <span class="wf-icon" aria-hidden="true">home</span>
+        <span class="wf-icon wf-icon--lg" aria-hidden="true">home</span>
+        <span class="wf-icon wf-icon--lg wf-icon--filled" aria-hidden="true">home</span>
+      </div>
+      <div class="pv-example" data-no-code style="margin-top:var(--wf-space-4)">
+        <div class="pv-icons">
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">search</span>search</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">mail</span>mail</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">person</span>person</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">calendar_today</span>calendar_today</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">add</span>add</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">close</span>close</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">delete</span>delete</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">edit</span>edit</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">arrow_forward</span>arrow_forward</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">arrow_back</span>arrow_back</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">expand_more</span>expand_more</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">menu</span>menu</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">settings</span>settings</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">download</span>download</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">upload</span>upload</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">visibility</span>visibility</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">error</span>error</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">warning</span>warning</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">info</span>info</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">check_circle</span>check_circle</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="banner" aria-labelledby="banner-h">
+      <h2 id="banner-h">Prototype banner</h2>
+      <p>First thing inside <code>&lt;body&gt;</code> on every prototype page. Add <code>.wf-prototype-banner--sticky</code> to keep it visible while scrolling.</p>
+      <div class="pv-example pv-example--flush">
+        <div class="wf-prototype-banner" role="region" aria-label="Prototype notice">
+          <div class="wf-container wf-prototype-banner__inner">
+            <span class="wf-icon" aria-hidden="true">construction</span>
+            <p class="wf-prototype-banner__text"><strong>This is a prototype.</strong> All data is fictional, and these designs are not final.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="header" aria-labelledby="header-h">
+      <h2 id="header-h">Header</h2>
+      <p>The logo is an X-box placeholder on purpose. Nav links are dark, turn blue on hover, and the current page gets a bar plus <code>aria-current="page"</code>. On narrow screens the nav wraps to its own row.</p>
+      <div class="pv-example pv-example--flush">
+        <header class="wf-header">
+          <div class="wf-container wf-header__inner">
+            <a class="wf-header__brand" href="#header">
+              <span class="wf-header__logo" aria-hidden="true"></span>
+              Product name
+            </a>
+            <nav class="wf-header__nav" aria-label="Main">
+              <ul class="wf-nav">
+                <li><a class="wf-nav__link" href="#header" aria-current="page">Dashboard</a></li>
+                <li><a class="wf-nav__link" href="#header">Appointments</a></li>
+                <li><a class="wf-nav__link is-hover" href="#header">Reports</a></li>
+                <li><a class="wf-nav__link" href="#header">Help</a></li>
+              </ul>
+            </nav>
+            <div class="wf-header__actions">
+              <a class="wf-button wf-button--outline wf-button--sm" href="#header">
+                <span class="wf-icon" aria-hidden="true">person</span>Sign in
+              </a>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <h3>With search</h3>
+      <div class="pv-example pv-example--flush">
+        <header class="wf-header">
+          <div class="wf-container wf-header__inner">
+            <a class="wf-header__brand" href="#header">
+              <span class="wf-header__logo" aria-hidden="true"></span>
+              Product name
+            </a>
+            <nav class="wf-header__nav" aria-label="Main (example 2)">
+              <ul class="wf-nav">
+                <li><a class="wf-nav__link" href="#header">Home</a></li>
+                <li><a class="wf-nav__link" href="#header" aria-current="page">Services</a></li>
+                <li><a class="wf-nav__link" href="#header">About</a></li>
+              </ul>
+            </nav>
+            <div class="wf-header__actions">
+              <form class="wf-search wf-search--sm" role="search" aria-label="Site" action="#header">
+                <label class="wf-sr-only" for="header-q">Search the site</label>
+                <input class="wf-search__input" id="header-q" type="search" name="q">
+                <button class="wf-search__button" type="submit">
+                  <span class="wf-icon" aria-hidden="true">search</span>
+                  <span class="wf-search__button-text">Search</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </header>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="footer" aria-labelledby="footer-h">
+      <h2 id="footer-h">Footer</h2>
+      <div class="pv-example pv-example--flush">
+        <footer class="wf-footer" style="margin-top:0">
+          <div class="wf-container">
+            <div class="wf-footer__grid">
+              <div class="wf-footer__about">
+                <p class="wf-footer__heading">Example Organization</p>
+                <p>123 Placeholder Street<br>Anytown, ST 00000</p>
+                <p>(555) 010-0000</p>
+              </div>
+              <div>
+                <p class="wf-footer__heading">Services</p>
+                <ul class="wf-footer__links">
+                  <li><a href="#footer">Book an appointment</a></li>
+                  <li><a href="#footer">Check status</a></li>
+                  <li><a href="#footer">Forms</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="wf-footer__heading">Help</p>
+                <ul class="wf-footer__links">
+                  <li><a href="#footer">Contact us</a></li>
+                  <li><a href="#footer">FAQs</a></li>
+                  <li><a href="#footer">Accessibility</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="wf-footer__heading">About</p>
+                <ul class="wf-footer__links">
+                  <li><a href="#footer">Our mission</a></li>
+                  <li><a href="#footer">Privacy policy</a></li>
+                  <li><a href="#footer">Terms of use</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="wf-footer__bottom">
+              <p>© 2026 Example Organization. Fictional, for prototype testing only.</p>
+              <p>Prototype v0.1</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="buttons" aria-labelledby="buttons-h">
+      <h2 id="buttons-h">Buttons</h2>
+      <p>Three styles (primary, secondary, outline), a danger tone for destructive or error actions, two sizes, and optional leading or trailing icons. Hover, active and focus are shown here with demo classes.</p>
+
+      <h3>Primary</h3>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Regular: default, hover, active, focus, disabled</p>
+          <button class="wf-button" type="button">Continue</button>
+          <button class="wf-button is-hover" type="button">Continue</button>
+          <button class="wf-button is-active" type="button">Continue</button>
+          <button class="wf-button is-focus" type="button">Continue</button>
+          <button class="wf-button" type="button" disabled>Continue</button>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small</p>
+          <button class="wf-button wf-button--sm" type="button">Continue</button>
+          <button class="wf-button wf-button--sm is-hover" type="button">Continue</button>
+          <button class="wf-button wf-button--sm is-active" type="button">Continue</button>
+          <button class="wf-button wf-button--sm is-focus" type="button">Continue</button>
+          <button class="wf-button wf-button--sm" type="button" disabled>Continue</button>
+        </div>
+      </div>
+
+      <h3>Secondary</h3>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Regular: default, hover, active, focus, disabled</p>
+          <button class="wf-button wf-button--secondary" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary is-hover" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary is-active" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary is-focus" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary" type="button" disabled>Save draft</button>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small</p>
+          <button class="wf-button wf-button--secondary wf-button--sm" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary wf-button--sm is-hover" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary wf-button--sm is-active" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary wf-button--sm is-focus" type="button">Save draft</button>
+          <button class="wf-button wf-button--secondary wf-button--sm" type="button" disabled>Save draft</button>
+        </div>
+      </div>
+
+      <h3>Outline</h3>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Regular: default, hover, active, focus, disabled</p>
+          <button class="wf-button wf-button--outline" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline is-hover" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline is-active" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline is-focus" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline" type="button" disabled>Cancel</button>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small</p>
+          <button class="wf-button wf-button--outline wf-button--sm" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline wf-button--sm is-hover" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline wf-button--sm is-active" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline wf-button--sm is-focus" type="button">Cancel</button>
+          <button class="wf-button wf-button--outline wf-button--sm" type="button" disabled>Cancel</button>
+        </div>
+      </div>
+
+      <h3>Danger / error</h3>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Primary, secondary, outline: default, hover, active</p>
+          <button class="wf-button wf-button--danger" type="button"><span class="wf-icon" aria-hidden="true">delete</span>Delete</button>
+          <button class="wf-button wf-button--danger is-hover" type="button"><span class="wf-icon" aria-hidden="true">delete</span>Delete</button>
+          <button class="wf-button wf-button--danger is-active" type="button"><span class="wf-icon" aria-hidden="true">delete</span>Delete</button>
+        </div>
+        <div class="pv-row">
+          <button class="wf-button wf-button--danger wf-button--secondary" type="button">Remove</button>
+          <button class="wf-button wf-button--danger wf-button--secondary is-hover" type="button">Remove</button>
+          <button class="wf-button wf-button--danger wf-button--secondary is-active" type="button">Remove</button>
+        </div>
+        <div class="pv-row">
+          <button class="wf-button wf-button--danger wf-button--outline" type="button">Discard</button>
+          <button class="wf-button wf-button--danger wf-button--outline is-hover" type="button">Discard</button>
+          <button class="wf-button wf-button--danger wf-button--outline is-active" type="button">Discard</button>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small</p>
+          <button class="wf-button wf-button--danger wf-button--sm" type="button">Delete</button>
+          <button class="wf-button wf-button--danger wf-button--secondary wf-button--sm" type="button">Remove</button>
+          <button class="wf-button wf-button--danger wf-button--outline wf-button--sm" type="button">Discard</button>
+        </div>
+      </div>
+
+      <h3>With icons</h3>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Leading, trailing, icon-only (regular)</p>
+          <button class="wf-button" type="button"><span class="wf-icon" aria-hidden="true">add</span>Add item</button>
+          <button class="wf-button wf-button--secondary" type="button">Next step<span class="wf-icon" aria-hidden="true">arrow_forward</span></button>
+          <button class="wf-button wf-button--outline" type="button"><span class="wf-icon" aria-hidden="true">download</span>Download</button>
+          <button class="wf-button wf-button--outline wf-button--icon-only" type="button"><span class="wf-icon" aria-hidden="true">edit</span><span class="wf-sr-only">Edit</span></button>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small</p>
+          <button class="wf-button wf-button--sm" type="button"><span class="wf-icon" aria-hidden="true">add</span>Add item</button>
+          <button class="wf-button wf-button--secondary wf-button--sm" type="button">Next step<span class="wf-icon" aria-hidden="true">arrow_forward</span></button>
+          <button class="wf-button wf-button--outline wf-button--sm" type="button"><span class="wf-icon" aria-hidden="true">download</span>Download</button>
+          <button class="wf-button wf-button--outline wf-button--sm wf-button--icon-only" type="button"><span class="wf-icon" aria-hidden="true">edit</span><span class="wf-sr-only">Edit</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="inputs" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Text inputs</h2>
+      <p>Always pair a visible label with each input. Descriptions and error messages sit between the label and the input and are linked with <code>aria-describedby</code>. Errors get a red border, a red bar on the left, and a message with an icon, so color is never the only cue.</p>
+
+      <h3>Regular</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-field">
+            <label class="wf-label" for="in-1">Full name</label>
+            <input class="wf-input" id="in-1" type="text" autocomplete="name">
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="in-2">Email address</label>
+            <p class="wf-hint" id="in-2-hint">We’ll send your confirmation here.</p>
+            <input class="wf-input" id="in-2" type="email" aria-describedby="in-2-hint" value="sam@example.com">
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="in-3">Focused (active)</label>
+            <input class="wf-input is-focus" id="in-3" type="text" value="Typing here">
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="in-4">Phone number <span class="wf-label__optional">(optional)</span></label>
+            <p class="wf-hint" id="in-4-hint">For example, 555-010-0000</p>
+            <input class="wf-input" id="in-4" type="tel" aria-describedby="in-4-hint">
+          </div>
+          <div class="wf-field wf-field--error">
+            <label class="wf-label" for="in-5">ZIP code</label>
+            <p class="wf-error-message" id="in-5-error"><span class="wf-icon" aria-hidden="true">error</span>Enter a 5-digit ZIP code</p>
+            <input class="wf-input wf-input--sm-width" id="in-5" type="text" inputmode="numeric" aria-invalid="true" aria-describedby="in-5-error" value="123">
+          </div>
+          <div class="wf-field wf-field--disabled">
+            <label class="wf-label" for="in-6">Account ID</label>
+            <p class="wf-hint" id="in-6-hint">Assigned automatically.</p>
+            <input class="wf-input" id="in-6" type="text" aria-describedby="in-6-hint" value="AC-00042" disabled>
+          </div>
+        </div>
+      </div>
+
+      <h3>Leading &amp; trailing icons</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-field">
+            <label class="wf-label" for="in-7">Email address</label>
+            <div class="wf-input-group">
+              <span class="wf-icon wf-input-group__icon" aria-hidden="true">mail</span>
+              <input class="wf-input" id="in-7" type="email">
+            </div>
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="in-8">Amount</label>
+            <div class="wf-input-group wf-input-group--trailing">
+              <input class="wf-input" id="in-8" type="text" inputmode="decimal" value="120.00">
+              <span class="wf-icon wf-input-group__icon" aria-hidden="true">attach_money</span>
+            </div>
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="in-9">Password</label>
+            <div class="wf-input-group wf-input-group--trailing">
+              <input class="wf-input" id="in-9" type="password" value="password">
+              <button class="wf-input-group__button" type="button" aria-pressed="false">
+                <span class="wf-icon" aria-hidden="true">visibility</span><span class="wf-sr-only">Show password</span>
+              </button>
+            </div>
+          </div>
+          <div class="wf-field wf-field--error">
+            <label class="wf-label" for="in-10">Email address</label>
+            <p class="wf-error-message" id="in-10-error"><span class="wf-icon" aria-hidden="true">error</span>Enter an email address in the format name@example.com</p>
+            <div class="wf-input-group">
+              <span class="wf-icon wf-input-group__icon" aria-hidden="true">mail</span>
+              <input class="wf-input" id="in-10" type="email" aria-invalid="true" aria-describedby="in-10-error" value="sam@">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Small</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-field wf-field--sm">
+            <label class="wf-label" for="in-s1">First name</label>
+            <input class="wf-input" id="in-s1" type="text">
+          </div>
+          <div class="wf-field wf-field--sm">
+            <label class="wf-label" for="in-s2">Email address</label>
+            <p class="wf-hint" id="in-s2-hint">We’ll send your confirmation here.</p>
+            <div class="wf-input-group">
+              <span class="wf-icon wf-input-group__icon" aria-hidden="true">mail</span>
+              <input class="wf-input" id="in-s2" type="email" aria-describedby="in-s2-hint">
+            </div>
+          </div>
+          <div class="wf-field wf-field--sm">
+            <label class="wf-label" for="in-s3">Focused (active)</label>
+            <input class="wf-input is-focus" id="in-s3" type="text" value="Typing here">
+          </div>
+          <div class="wf-field wf-field--sm wf-field--error">
+            <label class="wf-label" for="in-s4">Quantity</label>
+            <p class="wf-error-message" id="in-s4-error"><span class="wf-icon" aria-hidden="true">error</span>Enter a number from 1 to 10</p>
+            <input class="wf-input wf-input--xs" id="in-s4" type="text" inputmode="numeric" aria-invalid="true" aria-describedby="in-s4-error" value="12">
+          </div>
+          <div class="wf-field wf-field--sm wf-field--disabled">
+            <label class="wf-label" for="in-s5">Account ID</label>
+            <input class="wf-input" id="in-s5" type="text" value="AC-00042" disabled>
+          </div>
+        </div>
+      </div>
+
+      <h3>Textarea</h3>
+      <div class="pv-example">
+        <div class="wf-field">
+          <label class="wf-label" for="in-ta">Anything else we should know?</label>
+          <p class="wf-hint" id="in-ta-hint">Optional. 500 characters maximum.</p>
+          <textarea class="wf-textarea" id="in-ta" aria-describedby="in-ta-hint"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="choices" aria-labelledby="choices-h">
+      <h2 id="choices-h">Checkboxes &amp; radio buttons</h2>
+      <p>Native inputs, restyled. The whole label is clickable. Group related options in a fieldset with a legend.</p>
+
+      <h3>Checkboxes</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <fieldset class="wf-fieldset">
+            <legend class="wf-legend">Regular</legend>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-1">
+              <label class="wf-choice__label" for="cb-1">Unchecked</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-2" checked>
+              <label class="wf-choice__label" for="cb-2">Checked</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input is-focus" type="checkbox" id="cb-3">
+              <label class="wf-choice__label" for="cb-3">Focused (active)</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-4" aria-describedby="cb-4-desc" checked>
+              <label class="wf-choice__label" for="cb-4">Email me appointment reminders</label>
+              <p class="wf-choice__description" id="cb-4-desc">One day before, and again one hour before.</p>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-5" disabled>
+              <label class="wf-choice__label" for="cb-5">Disabled</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-6" disabled checked>
+              <label class="wf-choice__label" for="cb-6">Disabled, checked</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wf-fieldset wf-field--sm">
+            <legend class="wf-legend">Small</legend>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-s1">
+              <label class="wf-choice__label" for="cb-s1">Unchecked</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-s2" checked>
+              <label class="wf-choice__label" for="cb-s2">Checked</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input is-focus" type="checkbox" id="cb-s3">
+              <label class="wf-choice__label" for="cb-s3">Focused (active)</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-s4" aria-describedby="cb-s4-desc">
+              <label class="wf-choice__label" for="cb-s4">With a description</label>
+              <p class="wf-choice__description" id="cb-s4-desc">Supporting text for this option.</p>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-s5" disabled>
+              <label class="wf-choice__label" for="cb-s5">Disabled</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-s6" disabled checked>
+              <label class="wf-choice__label" for="cb-s6">Disabled, checked</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wf-fieldset wf-field--error" aria-describedby="cb-err-msg">
+            <legend class="wf-legend">Error</legend>
+            <p class="wf-error-message" id="cb-err-msg"><span class="wf-icon" aria-hidden="true">error</span>You must agree to continue</p>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="checkbox" id="cb-e1" aria-invalid="true">
+              <label class="wf-choice__label" for="cb-e1">I agree to the terms of use</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <h3>Radio buttons</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <fieldset class="wf-fieldset">
+            <legend class="wf-legend">Contact method</legend>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rb" id="rb-1" checked>
+              <label class="wf-choice__label" for="rb-1">Email</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input is-focus" type="radio" name="rb" id="rb-2">
+              <label class="wf-choice__label" for="rb-2">Text message (focused)</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rb" id="rb-3" aria-describedby="rb-3-desc">
+              <label class="wf-choice__label" for="rb-3">Phone call</label>
+              <p class="wf-choice__description" id="rb-3-desc">Weekdays, 9 AM to 5 PM.</p>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rb" id="rb-4" disabled>
+              <label class="wf-choice__label" for="rb-4">Mail (unavailable)</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wf-fieldset wf-field--sm">
+            <legend class="wf-legend">Small</legend>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rbs" id="rb-s1" checked>
+              <label class="wf-choice__label" for="rb-s1">Email</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rbs" id="rb-s2" aria-describedby="rb-s2-desc">
+              <label class="wf-choice__label" for="rb-s2">Text message</label>
+              <p class="wf-choice__description" id="rb-s2-desc">Message and data rates may apply.</p>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rbs" id="rb-s3" disabled>
+              <label class="wf-choice__label" for="rb-s3">Disabled</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rbs-d" id="rb-s4" disabled checked>
+              <label class="wf-choice__label" for="rb-s4">Disabled, selected</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wf-fieldset wf-field--error" aria-describedby="rb-err-msg">
+            <legend class="wf-legend">Appointment type</legend>
+            <p class="wf-error-message" id="rb-err-msg"><span class="wf-icon" aria-hidden="true">error</span>Select an appointment type</p>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rbe" id="rb-e1" aria-invalid="true">
+              <label class="wf-choice__label" for="rb-e1">In person</label>
+            </div>
+            <div class="wf-choice">
+              <input class="wf-choice__input" type="radio" name="rbe" id="rb-e2" aria-invalid="true">
+              <label class="wf-choice__label" for="rb-e2">Video call</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <h3>Tiles and inline groups</h3>
+      <div class="pv-example">
+        <fieldset class="wf-fieldset">
+          <legend class="wf-legend">Choose a plan</legend>
+          <div class="wf-choice wf-choice--tile">
+            <input class="wf-choice__input" type="radio" name="tile" id="tile-1" aria-describedby="tile-1-desc" checked>
+            <label class="wf-choice__label" for="tile-1"><strong>Basic</strong></label>
+            <p class="wf-choice__description" id="tile-1-desc">Up to 3 appointments a month.</p>
+          </div>
+          <div class="wf-choice wf-choice--tile">
+            <input class="wf-choice__input" type="radio" name="tile" id="tile-2" aria-describedby="tile-2-desc">
+            <label class="wf-choice__label" for="tile-2"><strong>Plus</strong></label>
+            <p class="wf-choice__description" id="tile-2-desc">Unlimited appointments and priority booking.</p>
+          </div>
+        </fieldset>
+        <fieldset class="wf-fieldset">
+          <legend class="wf-legend">Was this page helpful?</legend>
+          <div class="wf-choice-group--inline">
+            <div class="wf-choice"><input class="wf-choice__input" type="radio" name="inl" id="inl-1"><label class="wf-choice__label" for="inl-1">Yes</label></div>
+            <div class="wf-choice"><input class="wf-choice__input" type="radio" name="inl" id="inl-2"><label class="wf-choice__label" for="inl-2">No</label></div>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="date" aria-labelledby="date-h">
+      <h2 id="date-h">Date picker</h2>
+      <p>Uses the browser’s own date input, so it needs no JavaScript and keyboard and screen-reader support come built in. The calendar popup looks different in each browser. For dates people know by heart, like a birthday, use the memorable date pattern instead.</p>
+
+      <h3>Regular</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-field">
+            <label class="wf-label" for="dt-1">Appointment date</label>
+            <p class="wf-hint" id="dt-1-hint">Weekdays only.</p>
+            <input class="wf-input wf-input--date" id="dt-1" type="date" aria-describedby="dt-1-hint">
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="dt-2">Focused (active)</label>
+            <input class="wf-input wf-input--date is-focus" id="dt-2" type="date" value="2026-03-04">
+          </div>
+          <div class="wf-field wf-field--error">
+            <label class="wf-label" for="dt-3">Move-in date</label>
+            <p class="wf-error-message" id="dt-3-error"><span class="wf-icon" aria-hidden="true">error</span>Move-in date must be in the future</p>
+            <input class="wf-input wf-input--date" id="dt-3" type="date" aria-invalid="true" aria-describedby="dt-3-error" value="2020-01-15">
+          </div>
+          <div class="wf-field wf-field--disabled">
+            <label class="wf-label" for="dt-4">Start date</label>
+            <p class="wf-hint" id="dt-4-hint">Set by your administrator.</p>
+            <input class="wf-input wf-input--date" id="dt-4" type="date" aria-describedby="dt-4-hint" value="2026-01-05" disabled>
+          </div>
+        </div>
+      </div>
+
+      <h3>Small</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-field wf-field--sm">
+            <label class="wf-label" for="dt-s1">From</label>
+            <p class="wf-hint" id="dt-s1-hint">Start of the report period.</p>
+            <input class="wf-input wf-input--date" id="dt-s1" type="date" aria-describedby="dt-s1-hint">
+          </div>
+          <div class="wf-field wf-field--sm">
+            <label class="wf-label" for="dt-s2">Focused (active)</label>
+            <input class="wf-input wf-input--date is-focus" id="dt-s2" type="date" value="2026-03-04">
+          </div>
+          <div class="wf-field wf-field--sm wf-field--error">
+            <label class="wf-label" for="dt-s3">To</label>
+            <p class="wf-error-message" id="dt-s3-error"><span class="wf-icon" aria-hidden="true">error</span>End date must be after the start date</p>
+            <input class="wf-input wf-input--date" id="dt-s3" type="date" aria-invalid="true" aria-describedby="dt-s3-error" value="2026-01-01">
+          </div>
+          <div class="wf-field wf-field--sm wf-field--disabled">
+            <label class="wf-label" for="dt-s4">Disabled</label>
+            <input class="wf-input wf-input--date" id="dt-s4" type="date" disabled>
+          </div>
+        </div>
+      </div>
+
+      <h3>Memorable date</h3>
+      <div class="pv-example">
+        <fieldset class="wf-fieldset">
+          <legend class="wf-legend">Date of birth</legend>
+          <p class="wf-hint" id="dob-hint">For example: 4 28 1986</p>
+          <div class="wf-memorable-date">
+            <div class="wf-memorable-date__month">
+              <label class="wf-label" for="dob-m">Month</label>
+              <input class="wf-input" id="dob-m" type="text" inputmode="numeric" maxlength="2" aria-describedby="dob-hint">
+            </div>
+            <div class="wf-memorable-date__day">
+              <label class="wf-label" for="dob-d">Day</label>
+              <input class="wf-input" id="dob-d" type="text" inputmode="numeric" maxlength="2" aria-describedby="dob-hint">
+            </div>
+            <div class="wf-memorable-date__year">
+              <label class="wf-label" for="dob-y">Year</label>
+              <input class="wf-input" id="dob-y" type="text" inputmode="numeric" maxlength="4" aria-describedby="dob-hint">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="search" aria-labelledby="search-h">
+      <h2 id="search-h">Search</h2>
+      <p>Wrap in <code>&lt;form role="search"&gt;</code>. The label is visually hidden but read aloud. The small size shows only the icon on the button, and keeps the word “Search” for screen readers.</p>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Small</p>
+          <form class="wf-search wf-search--sm" role="search" aria-label="Example small" action="#search">
+            <label class="wf-sr-only" for="q-sm">Search</label>
+            <input class="wf-search__input" id="q-sm" type="search" name="q">
+            <button class="wf-search__button" type="submit">
+              <span class="wf-icon" aria-hidden="true">search</span>
+              <span class="wf-search__button-text">Search</span>
+            </button>
+          </form>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Regular</p>
+          <form class="wf-search" role="search" aria-label="Example regular" action="#search">
+            <label class="wf-sr-only" for="q-md">Search</label>
+            <input class="wf-search__input" id="q-md" type="search" name="q">
+            <button class="wf-search__button" type="submit">
+              <span class="wf-icon" aria-hidden="true">search</span>
+              <span class="wf-search__button-text">Search</span>
+            </button>
+          </form>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Large</p>
+          <form class="wf-search wf-search--lg" role="search" aria-label="Example large" action="#search">
+            <label class="wf-sr-only" for="q-lg">Search</label>
+            <input class="wf-search__input" id="q-lg" type="search" name="q">
+            <button class="wf-search__button" type="submit">
+              <span class="wf-icon" aria-hidden="true">search</span>
+              <span class="wf-search__button-text">Search</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="dropdown" aria-labelledby="dropdown-h">
+      <h2 id="dropdown-h">Dropdowns</h2>
+      <p>Two kinds. Use a <strong>select</strong> when someone is picking a value in a form. Use a <strong>menu</strong> when a button reveals a list of actions or links.</p>
+
+      <h3>Select</h3>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-field">
+            <label class="wf-label" for="sel-1">State</label>
+            <select class="wf-select" id="sel-1">
+              <option value="">- Select -</option>
+              <option>Alaska</option>
+              <option>Maine</option>
+              <option>Texas</option>
+            </select>
+          </div>
+          <div class="wf-field">
+            <label class="wf-label" for="sel-2">Focused (active)</label>
+            <select class="wf-select is-focus" id="sel-2"><option>Maine</option></select>
+          </div>
+          <div class="wf-field wf-field--error">
+            <label class="wf-label" for="sel-3">Location</label>
+            <p class="wf-error-message" id="sel-3-error"><span class="wf-icon" aria-hidden="true">error</span>Select a location</p>
+            <select class="wf-select" id="sel-3" aria-invalid="true" aria-describedby="sel-3-error">
+              <option value="">- Select -</option>
+              <option>Downtown office</option>
+              <option>North branch</option>
+            </select>
+          </div>
+          <div class="wf-field wf-field--disabled">
+            <label class="wf-label" for="sel-4">Disabled</label>
+            <select class="wf-select" id="sel-4" disabled><option>Not available</option></select>
+          </div>
+          <div class="wf-field wf-field--sm">
+            <label class="wf-label" for="sel-5">Small</label>
+            <select class="wf-select" id="sel-5">
+              <option>10 per page</option>
+              <option>25 per page</option>
+              <option>50 per page</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <h3>Menu</h3>
+      <div class="pv-example pv-example--tall">
+        <div class="pv-row" style="align-items:flex-start">
+          <details class="wf-menu">
+            <summary class="wf-button wf-button--secondary">
+              Closed menu <span class="wf-icon wf-menu__chevron" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="wf-menu__list">
+              <li><a class="wf-menu__item" href="#dropdown">Profile</a></li>
+              <li><a class="wf-menu__item" href="#dropdown">Settings</a></li>
+              <li><a class="wf-menu__item" href="#dropdown">Sign out</a></li>
+            </ul>
+          </details>
+
+          <details class="wf-menu wf-menu--sm">
+            <summary class="wf-button wf-button--outline wf-button--sm">
+              Small <span class="wf-icon wf-menu__chevron" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="wf-menu__list">
+              <li><a class="wf-menu__item" href="#dropdown">Newest first</a></li>
+              <li><a class="wf-menu__item" href="#dropdown">Oldest first</a></li>
+            </ul>
+          </details>
+
+          <details class="wf-menu" open>
+            <summary class="wf-button wf-button--outline">
+              Actions <span class="wf-icon wf-menu__chevron" aria-hidden="true">expand_more</span>
+            </summary>
+            <ul class="wf-menu__list">
+              <li><a class="wf-menu__item" href="#dropdown"><span class="wf-icon" aria-hidden="true">edit</span>Edit</a></li>
+              <li><button class="wf-menu__item is-hover" type="button"><span class="wf-icon" aria-hidden="true">content_copy</span>Duplicate</button></li>
+              <li><button class="wf-menu__item" type="button"><span class="wf-icon" aria-hidden="true">download</span>Export</button></li>
+              <li><button class="wf-menu__item" type="button" disabled><span class="wf-icon" aria-hidden="true">share</span>Share (disabled)</button></li>
+              <li class="wf-menu__divider" aria-hidden="true"></li>
+              <li><button class="wf-menu__item wf-menu__item--danger" type="button"><span class="wf-icon" aria-hidden="true">delete</span>Delete</button></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="alerts" aria-labelledby="alerts-h">
+      <h2 id="alerts-h">Alerts</h2>
+      <p>The only place red, yellow and cyan show up in bulk. Each has a distinct icon and a thick left bar, so the meaning holds without color.</p>
+      <div class="pv-example">
+        <div class="wf-alert wf-alert--error" role="alert">
+          <span class="wf-icon wf-alert__icon" aria-hidden="true">error</span>
+          <div class="wf-alert__body">
+            <h3 class="wf-alert__heading">There’s a problem</h3>
+            <p class="wf-alert__text">Fix the 2 errors below, then submit again.</p>
+          </div>
+        </div>
+        <div class="wf-alert wf-alert--warning" role="status">
+          <span class="wf-icon wf-alert__icon" aria-hidden="true">warning</span>
+          <div class="wf-alert__body">
+            <h3 class="wf-alert__heading">Your session will end soon</h3>
+            <p class="wf-alert__text">Save your work. You’ll be signed out in 5 minutes.</p>
+          </div>
+        </div>
+        <div class="wf-alert wf-alert--info" role="status">
+          <span class="wf-icon wf-alert__icon" aria-hidden="true">info</span>
+          <div class="wf-alert__body">
+            <h3 class="wf-alert__heading">New hours</h3>
+            <p class="wf-alert__text">Offices now open at 8 AM on weekdays. <a href="#alerts">See all locations</a>.</p>
+          </div>
+        </div>
+        <div class="wf-alert wf-alert--info wf-alert--slim" role="status">
+          <span class="wf-icon wf-alert__icon" aria-hidden="true">info</span>
+          <div class="wf-alert__body"><p class="wf-alert__text">Slim alert, for one short line.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="placeholder" aria-labelledby="placeholder-h">
+      <h2 id="placeholder-h">Placeholder</h2>
+      <p>A crossed-out box that stands in for images, charts or maps, so nobody fixates on imagery that isn’t real yet.</p>
+      <div class="pv-example">
+        <div class="pv-grid">
+          <div class="wf-placeholder" role="img" aria-label="Placeholder: photo of the office"><span>Photo of the office</span></div>
+          <div class="wf-placeholder" role="img" aria-label="Placeholder: monthly visits chart"><span>Chart: monthly visits</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/wireframe.js" defer></script>
+<script src="preview/preview.js" defer></script>
+</body>
+</html>
