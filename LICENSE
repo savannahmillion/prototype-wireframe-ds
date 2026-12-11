@@ -24,5 +24,5 @@ SOFTWARE.
 
 Third-party assets in fonts/ are NOT covered by this license:
 - fonts/noto-sans/, fonts/noto-sans-mono/: SIL Open Font License 1.1
-- fonts/material-symbols/: Apache License 2.0
+- fonts/phosphor/: MIT License (Phosphor Icons)
 See the LICENSE.txt file in each folder.
