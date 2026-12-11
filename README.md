@@ -5,7 +5,7 @@ plain and accessible, so stakeholders and test participants give feedback on
 the flow instead of the polish.
 
 - **Stack agnostic:** plain HTML + CSS custom properties. No framework, no build step.
-- **Offline:** Noto Sans and Material Symbols are bundled in `fonts/`.
+- **Offline:** Noto Sans and Phosphor Icons are bundled in `fonts/`.
 - **Accessible:** targets WCAG 2.2 AAA, with AA as the floor.
 
 ## Quick start
@@ -29,10 +29,14 @@ MIT License; see [`LICENSE`](LICENSE). Bundled third-party assets keep their
 own licenses:
 
 - Noto Sans, Noto Sans Mono: SIL Open Font License 1.1 (`fonts/noto-sans*/LICENSE.txt`)
-- Material Symbols: Apache License 2.0 (`fonts/material-symbols/LICENSE.txt`)
+- Phosphor Icons: MIT License (`fonts/phosphor/LICENSE.txt`)
 - Patterns borrow from the U.S. Web Design System (public domain).
 
 ## Changelog
+
+### v0.2 — 2026-12-11
+- Icons switched from Material Symbols to Phosphor Icons (Regular, plus Fill for `.wf-icon--filled`).
+  Same `.wf-icon` ligature markup, new names (see the mapping in `CLAUDE.md`). Icon fonts drop from 3.8 MB to 280 KB.
 
 ### v0.1.1 — 2026-11-19
 - Visited links are now purple (#551a8b).

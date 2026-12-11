@@ -10,7 +10,7 @@ stakeholder reviews and user testing. The goal is that people react to the
 "finished" (gradients, brand color, shadows, imagery, animation), it is
 working against the purpose.
 
-Owner: Savannah. She iterates on the style as we go, so **ask before making
+The maintainer iterates on the style as we go, so **ask before making
 big stylistic changes** (new colors, new fonts, rounder corners, shadows,
 changing the overall feel). Small fixes and new components that follow the
 existing patterns are fine.
@@ -49,7 +49,7 @@ css/tokens.css             ALL design tokens (edit here to restyle)
 css/base.css               reset, type hierarchy, links, focus, icons, utilities
 css/components/*.css       one file per component family
 js/wireframe.js            optional: closes dropdown menus on outside click / Esc
-fonts/                     Noto Sans (variable), Noto Sans Mono, Material Symbols Outlined (+ licenses)
+fonts/                     Noto Sans (variable), Noto Sans Mono, Phosphor Icons Regular + Fill (+ licenses)
 index.html                 preview page: every component and state, with "Show HTML"
 preview/                   CSS/JS for the preview page only (not part of the system)
 templates/page.html        starter page: banner + header + main + footer
@@ -77,9 +77,27 @@ from the comment block at the top of each component CSS file.
   states statically on the preview page. Don't use them in prototypes.
 - Private per-component custom props start with `--_` (e.g. buttons swap
   `--_bg`, `--_fg` per variant). Don't set them from outside the component.
-- Icons: `<span class="wf-icon" aria-hidden="true">icon_name</span>`, using
-  Material Symbols names (fonts.google.com/icons). Icon-only buttons need a
-  `.wf-sr-only` text label.
+- Icons: `<span class="wf-icon" aria-hidden="true">icon-name</span>`, using
+  Phosphor Icons names in kebab-case (phosphoricons.com), Regular weight.
+  Filled: add `wf-icon--filled` and suffix the name with `-fill`
+  (`house-fill`). Icon-only buttons need a `.wf-sr-only` text label. Only
+  Regular and Fill are bundled; `house-bold` etc. will render as text.
+  Material names from v0.1 map like this:
+
+  | Material | Phosphor | Material | Phosphor |
+  |---|---|---|---|
+  | search | magnifying-glass | expand_more | caret-down |
+  | mail | envelope-simple | menu | list |
+  | person | user | settings | gear |
+  | calendar_today | calendar-blank | download / upload | download-simple / upload-simple |
+  | add | plus | visibility | eye |
+  | close | x | error | warning-circle |
+  | delete | trash | warning | warning |
+  | edit | pencil-simple | info | info |
+  | arrow_forward / arrow_back | arrow-right / arrow-left | check_circle | check-circle |
+  | home | house | construction (banner) | barricade |
+  | attach_money | currency-dollar | content_copy | copy |
+  | share | share-network | | |
 
 ## Components (v0.1)
 
@@ -120,8 +138,8 @@ from the tokens. For a full audit, run axe-core with tags
 ## Known decisions / open questions
 
 - Visited links are classic purple `#551a8b` (`--wf-color-link-visited`),
-  per Savannah 2026-11-19. Nav, footer-heading and menu links keep their own colors.
-- Dropdowns: both a native select and an actions menu (confirmed by Savannah).
+  as of v0.1.1. Nav, footer-heading and menu links keep their own colors.
+- Dropdowns: both a native select and an actions menu (confirmed).
 - Header nav links are dark text (blue on hover), not blue, so the header
   doesn't read as a wall of links. Footer links are blue.
 - The date picker is the native browser control (zero JS, accessible), so the
