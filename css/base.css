@@ -189,6 +189,30 @@
 }
 .wf-skip-link:focus { top: var(--wf-space-2); }
 
+/* ---------- Collapse (animated show / hide, CSS only) ----------
+   <button type="button" aria-expanded="true" aria-controls="more">More</button>
+   <div class="wf-collapse" id="more"><div>…content…</div></div>
+
+   Needs exactly one child. Closed: data-open="false" on .wf-collapse.
+   js/wireframe.js flips aria-expanded and data-open when the button is
+   clicked; without it the content simply stays open.
+   Closing also sets visibility: hidden once the animation ends, so links
+   inside can't be tabbed to or read while closed. With reduced motion on,
+   --wf-duration is 0ms and it opens and closes instantly. */
+
+.wf-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--wf-duration) ease, visibility 0s linear 0s;
+}
+.wf-collapse > * { min-height: 0; overflow: hidden; }
+.wf-collapse[data-open="false"] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--wf-duration) ease, visibility 0s linear var(--wf-duration);
+}
+
 /* Grey box standing in for an image, chart, map, etc. */
 .wf-placeholder {
   display: flex;

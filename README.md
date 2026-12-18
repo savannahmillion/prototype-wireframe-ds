@@ -76,6 +76,12 @@ own licenses:
 
 ### Unreleased
 - Added the `wireframe-prototype` Claude skill.
+- Side navigation (`wf-sidenav`), with a collapsed icon rail and tooltips.
+- Ghost button variant (`wf-button--ghost`), mainly for icon-only buttons.
+- Search clear button (`wf-search__clear`).
+- Collapse utility (`wf-collapse`): animated show/hide in CSS.
+- `js/wireframe.js` now also toggles collapses and the side nav, places side nav tooltips and runs the search clear button.
+- Fixed: the `x` icon rendered blank. Write it as `&#xE4F6;`.
 
 ### v0.2 — 2026-12-11
 - Icons switched from Material Symbols to Phosphor Icons (Regular, plus Fill for `.wf-icon--filled`).

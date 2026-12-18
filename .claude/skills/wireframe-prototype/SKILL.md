@@ -47,7 +47,7 @@ Read before writing. Do not invent `wf-` classes from memory.
 - `wireframe/reference.html` in the new folder is the kit's preview page: the
   canonical markup for every component, size and state. Search it by section
   id: `banner`, `header`, `footer`, `buttons`, `inputs`, `choices`, `date`,
-  `search`, `dropdown`, `alerts`, `placeholder`, `icons`. Ignore `pv-` classes
+  `search`, `dropdown`, `alerts`, `collapse`, `sidenav`, `placeholder`, `icons`. Ignore `pv-` classes
   and never copy `is-hover`, `is-active` or `is-focus`; those are demo-only.
 - `wireframe/css/tokens.css` lists every token.
 - `wireframe/css/base.css` has type classes and layout helpers:
@@ -80,6 +80,7 @@ ordinary `<a href="next-page.html">` links so the flow can be clicked through.
   headings in order, and a unique `<title>`.
 - **Icons** use Phosphor names in kebab-case, such as `magnifying-glass`.
   A wrong name renders as clipped text, so check names you are unsure of.
+  The one-letter `x` icon can't work as a ligature: write `&#xE4F6;` instead.
 
 If the kit has no component for something (tables, tabs, modals, progress
 steps), build a plain version from semantic HTML and tokens, and tell the user

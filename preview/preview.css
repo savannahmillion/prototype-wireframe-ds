@@ -42,6 +42,11 @@
 }
 .pv-example--flush { padding: 0; overflow: hidden; }
 .pv-example--tall { min-height: 22rem; }
+/* Side nav demo: a small app window */
+.pv-appframe { display: flex; height: 34rem; }
+.pv-section h3.wf-sidenav__heading { margin-top: 0; font-size: var(--wf-text-sm); }
+.pv-appframe__main { flex: 1 1 auto; min-width: 0; padding: var(--wf-space-4); }
+.pv-appframe__main .wf-placeholder { margin-top: var(--wf-space-4); height: calc(100% - var(--wf-control-md) - var(--wf-space-4)); }
 .pv-code {
   margin: 0 0 var(--wf-space-6);
   border: var(--wf-border-1) dashed var(--wf-color-border-subtle);
