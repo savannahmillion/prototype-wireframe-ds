@@ -10,7 +10,7 @@
    </div>
 
    Use role="alert" only for errors that appear after the page loads.
-   Icons: error -> "error", warning -> "warning", info -> "info".
+   Icons: error -> "warning-circle", warning -> "warning", info -> "info".
    ========================================================================== */
 
 .wf-alert {
