@@ -53,6 +53,7 @@ fonts/                     Noto Sans (variable), Noto Sans Mono, Phosphor Icons 
 index.html                 preview page: every component and state, with "Show HTML"
 preview/                   CSS/JS for the preview page only (not part of the system)
 templates/page.html        starter page: banner + header + main + footer
+.claude/skills/wireframe-prototype/   Claude skill that builds prototypes with this kit
 ```
 
 ## Using it in a prototype
