@@ -11,6 +11,17 @@
 
    Sizes: --sm (32px, icon-only button) | default (44px) | --lg (56px)
    In --sm the button text is visually hidden but still read aloud.
+
+   Clear button (needs js/wireframe.js, which shows it only while there is
+   text, empties the field and puts focus back in it). &#xE4F6; is the
+   Phosphor "x" icon: one-letter names can't work as ligatures. Wrap the input:
+     <span class="wf-search__field">
+       <input class="wf-search__input" id="q" type="search" name="q">
+       <button class="wf-search__clear" type="button" hidden>
+         <span class="wf-icon" aria-hidden="true">&#xE4F6;</span>
+         <span class="wf-sr-only">Clear search</span>
+       </button>
+     </span>
    ========================================================================== */
 
 .wf-search {
@@ -68,6 +79,44 @@
 }
 .wf-search__button:hover { background: var(--wf-color-action-hover); }
 .wf-search__button:active { background: var(--wf-color-action-active); }
+
+/* ---------- Clear button inside the input ---------- */
+.wf-search__field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.wf-search__field .wf-search__input { padding-right: var(--wf-control-sm); }
+/* The browser's own clear button is replaced by ours */
+.wf-search__field .wf-search__input::-webkit-search-cancel-button { appearance: none; display: none; }
+.wf-search__clear {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 2;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 32px wide; as tall as fits inside the input's border (32px, or 30px in --sm) */
+  width: var(--wf-control-sm);
+  height: min(var(--wf-control-sm), calc(var(--_h) - var(--wf-border-1) * 2));
+  margin: 0;
+  padding: 0;
+  color: var(--wf-color-text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--wf-radius-md);
+  cursor: pointer;
+}
+.wf-search__clear[hidden] { display: none; }
+.wf-search__clear:hover { color: var(--wf-color-text); background: var(--wf-color-bg-muted); }
+.wf-search__clear .wf-icon { font-size: var(--wf-icon-sm); }
+.wf-search__clear:focus-visible { outline-offset: calc(var(--wf-focus-width) * -1); }
+.wf-search--lg .wf-search__field .wf-search__input { padding-right: var(--wf-control-md); }
+.wf-search--lg .wf-search__clear { right: var(--wf-space-2); }
+.wf-search--lg .wf-search__clear .wf-icon { font-size: var(--wf-icon-md); }
 
 /* Small: icon-only button */
 .wf-search--sm { --_h: var(--wf-control-sm); max-width: 20rem; }

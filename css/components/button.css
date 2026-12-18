@@ -2,7 +2,13 @@
    Button
    <button class="wf-button" type="button">Save</button>
 
-   Variants:  (default = primary) | --secondary | --outline
+   Variants:  (default = primary) | --secondary | --outline | --ghost
+              --ghost has no fill or border until hover; use it for icon-only
+              buttons in headers and toolbars, e.g.
+              <button class="wf-button wf-button--ghost wf-button--icon-only" type="button">
+                <span class="wf-icon" aria-hidden="true">bell</span>
+                <span class="wf-sr-only">Notifications</span>
+              </button>
    Tone:      --danger  (combine with any variant: "error" / destructive)
    Size:      (default = regular, 44px) | --sm (32px)
    Icons:     put <span class="wf-icon" aria-hidden="true">name</span>
@@ -85,6 +91,17 @@
   --_border-active: var(--wf-black);
 }
 
+/* Ghost: no fill, no border; only hover and pressed show a box. */
+.wf-button--ghost {
+  --_bg: transparent;
+  --_fg: var(--wf-color-text);
+  --_border: transparent;
+  --_bg-hover: var(--wf-color-bg-muted);
+  --_border-hover: transparent;
+  --_bg-active: var(--wf-gray-20);
+  --_border-active: transparent;
+}
+
 /* ---------- Danger / error tone ---------- */
 
 .wf-button--danger {
@@ -150,4 +167,9 @@
 .wf-button--outline[aria-disabled="true"] {
   --_bg: transparent;
   --_border: var(--wf-color-border-disabled);
+}
+.wf-button--ghost:disabled,
+.wf-button--ghost[aria-disabled="true"] {
+  --_bg: transparent;
+  --_border: transparent;
 }

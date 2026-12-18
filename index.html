@@ -25,6 +25,7 @@
       <li><a href="#banner">Prototype banner</a></li>
       <li><a href="#header">Header</a></li>
       <li><a href="#footer">Footer</a></li>
+      <li><a href="#sidenav">Side navigation</a></li>
     </ul>
     <p class="wf-overline">Components</p>
     <ul>
@@ -35,6 +36,7 @@
       <li><a href="#search">Search</a></li>
       <li><a href="#dropdown">Dropdowns</a></li>
       <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#collapse">Collapse</a></li>
       <li><a href="#placeholder">Placeholder</a></li>
     </ul>
   </nav>
@@ -164,7 +166,7 @@
           <div class="pv-icon"><span class="wf-icon" aria-hidden="true">user</span>user</div>
           <div class="pv-icon"><span class="wf-icon" aria-hidden="true">calendar-blank</span>calendar-blank</div>
           <div class="pv-icon"><span class="wf-icon" aria-hidden="true">plus</span>plus</div>
-          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">x</span>x</div>
+          <div class="pv-icon"><span class="wf-icon" aria-hidden="true">&#xE4F6;</span>x (write <code>&amp;#xE4F6;</code>)</div>
           <div class="pv-icon"><span class="wf-icon" aria-hidden="true">trash</span>trash</div>
           <div class="pv-icon"><span class="wf-icon" aria-hidden="true">pencil-simple</span>pencil-simple</div>
           <div class="pv-icon"><span class="wf-icon" aria-hidden="true">arrow-right</span>arrow-right</div>
@@ -363,6 +365,25 @@
           <button class="wf-button wf-button--outline wf-button--sm is-active" type="button">Cancel</button>
           <button class="wf-button wf-button--outline wf-button--sm is-focus" type="button">Cancel</button>
           <button class="wf-button wf-button--outline wf-button--sm" type="button" disabled>Cancel</button>
+        </div>
+      </div>
+
+      <h3>Ghost</h3>
+      <p>No fill or border until hover. Use it for icon-only buttons in headers, toolbars and the side nav toggle, where a row of boxed buttons would be noisy.</p>
+      <div class="pv-example">
+        <div class="pv-row">
+          <p class="pv-row-label">Icon only: default, hover, active, focus, disabled</p>
+          <button class="wf-button wf-button--ghost wf-button--icon-only" type="button"><span class="wf-icon" aria-hidden="true">bell</span><span class="wf-sr-only">Notifications</span></button>
+          <button class="wf-button wf-button--ghost wf-button--icon-only is-hover" type="button"><span class="wf-icon" aria-hidden="true">bell</span><span class="wf-sr-only">Notifications</span></button>
+          <button class="wf-button wf-button--ghost wf-button--icon-only is-active" type="button"><span class="wf-icon" aria-hidden="true">bell</span><span class="wf-sr-only">Notifications</span></button>
+          <button class="wf-button wf-button--ghost wf-button--icon-only is-focus" type="button"><span class="wf-icon" aria-hidden="true">bell</span><span class="wf-sr-only">Notifications</span></button>
+          <button class="wf-button wf-button--ghost wf-button--icon-only" type="button" disabled><span class="wf-icon" aria-hidden="true">bell</span><span class="wf-sr-only">Notifications</span></button>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small icon only, and with a label</p>
+          <button class="wf-button wf-button--ghost wf-button--icon-only wf-button--sm" type="button"><span class="wf-icon" aria-hidden="true">pencil-simple</span><span class="wf-sr-only">Edit</span></button>
+          <button class="wf-button wf-button--ghost" type="button"><span class="wf-icon" aria-hidden="true">share-network</span>Share</button>
+          <button class="wf-button wf-button--ghost wf-button--sm" type="button"><span class="wf-icon" aria-hidden="true">copy</span>Copy link</button>
         </div>
       </div>
 
@@ -805,6 +826,34 @@
             </button>
           </form>
         </div>
+        <div class="pv-row">
+          <p class="pv-row-label">With a clear button (needs js/wireframe.js; shown while there is text)</p>
+          <form class="wf-search" role="search" aria-label="Example with clear button" action="#search">
+            <label class="wf-sr-only" for="q-clear">Search</label>
+            <span class="wf-search__field">
+              <input class="wf-search__input" id="q-clear" type="search" name="q" value="Maple Street">
+              <button class="wf-search__clear" type="button" hidden><span class="wf-icon" aria-hidden="true">&#xE4F6;</span><span class="wf-sr-only">Clear search</span></button>
+            </span>
+            <button class="wf-search__button" type="submit">
+              <span class="wf-icon" aria-hidden="true">magnifying-glass</span>
+              <span class="wf-search__button-text">Search</span>
+            </button>
+          </form>
+        </div>
+        <div class="pv-row">
+          <p class="pv-row-label">Small, with a clear button</p>
+          <form class="wf-search wf-search--sm" role="search" aria-label="Example small with clear button" action="#search">
+            <label class="wf-sr-only" for="q-clear-sm">Search</label>
+            <span class="wf-search__field">
+              <input class="wf-search__input" id="q-clear-sm" type="search" name="q" value="Maple">
+              <button class="wf-search__clear" type="button" hidden><span class="wf-icon" aria-hidden="true">&#xE4F6;</span><span class="wf-sr-only">Clear search</span></button>
+            </span>
+            <button class="wf-search__button" type="submit">
+              <span class="wf-icon" aria-hidden="true">magnifying-glass</span>
+              <span class="wf-search__button-text">Search</span>
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -923,6 +972,113 @@
         <div class="wf-alert wf-alert--info wf-alert--slim" role="status">
           <span class="wf-icon wf-alert__icon" aria-hidden="true">info</span>
           <div class="wf-alert__body"><p class="wf-alert__text">Slim alert, for one short line.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="collapse" aria-labelledby="collapse-h">
+      <h2 id="collapse-h">Collapse</h2>
+      <p>Opens and closes a block of content with a short height animation, using only CSS. Closed content is hidden from the keyboard and screen readers once it finishes closing. With reduced motion turned on it opens and closes instantly. The script flips <code>aria-expanded</code> and <code>data-open</code>; without it the content stays open.</p>
+      <div class="pv-example">
+        <button class="wf-button wf-button--outline wf-button--sm" type="button" aria-expanded="false" aria-controls="collapse-demo"><span class="wf-icon" aria-hidden="true">caret-down</span>Eligibility rules</button>
+        <div class="wf-collapse" id="collapse-demo" data-open="false">
+          <div>
+            <p style="margin-top: var(--wf-space-4)">Households qualify when their monthly income is under the limit for their size. <a href="#collapse">Read the full rules</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <section class="pv-section" id="sidenav" aria-labelledby="sidenav-h">
+      <h2 id="sidenav-h">Side navigation</h2>
+      <p>A vertical nav for app-like prototypes with many sections. It can collapse to an icon rail: nothing re-lays out, the labels fade and only the highlight box shrinks. Labels stay readable by screen readers in the rail, and a tooltip shows each label on hover or focus (Esc hides it). The current page is bold, boxed and barred, never shown by color alone.</p>
+
+      <h3>Expanded, with a toggle</h3>
+      <p>The toggle is a ghost icon button with <code>data-wf-sidenav-toggle</code>. Put it wherever the layout wants it, usually the page header. Hover and focus are shown on Inbox and Appointments with demo classes.</p>
+      <div class="pv-example pv-example--flush">
+        <div class="pv-appframe">
+          <nav class="wf-sidenav" id="sn-1" aria-label="Example: expanded">
+            <div class="wf-sidenav__body">
+              <div class="wf-sidenav__section">
+                <ul class="wf-sidenav__list">
+                  <li><a class="wf-sidenav__link" href="#sidenav" aria-current="page"><span class="wf-icon wf-icon--filled" aria-hidden="true">house-fill</span><span class="wf-sidenav__label">Home</span></a></li>
+                  <li><a class="wf-sidenav__link is-hover" href="#sidenav"><span class="wf-icon" aria-hidden="true">tray</span><span class="wf-sidenav__label">Inbox</span><span class="wf-sidenav__badge">3<span class="wf-sr-only"> new</span></span></a></li>
+                  <li><a class="wf-sidenav__link is-focus" href="#sidenav"><span class="wf-icon" aria-hidden="true">calendar-blank</span><span class="wf-sidenav__label">Appointments</span></a></li>
+                </ul>
+              </div>
+              <div class="wf-sidenav__section">
+                <h3 class="wf-sidenav__heading" id="sn-1-h-records">Records</h3>
+                <ul class="wf-sidenav__list" aria-labelledby="sn-1-h-records">
+                  <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">folder-user</span><span class="wf-sidenav__label">Cases</span></a></li>
+                  <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">file-text</span><span class="wf-sidenav__label">Documents and verification requests</span></a></li>
+                  <li class="wf-sidenav__row">
+                    <a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">wrench</span><span class="wf-sidenav__label">Tools</span></a>
+                    <button class="wf-sidenav__disclose" type="button" aria-expanded="true" aria-controls="sn-1-tools"><span class="wf-icon" aria-hidden="true">caret-down</span><span class="wf-sr-only">Tools pages</span></button>
+                    <div class="wf-collapse" id="sn-1-tools">
+                      <ul class="wf-sidenav__list">
+                        <li><a class="wf-sidenav__link wf-sidenav__link--sub" href="#sidenav"><span class="wf-sidenav__label">Income calculator</span></a></li>
+                        <li><a class="wf-sidenav__link wf-sidenav__link--sub" href="#sidenav"><span class="wf-sidenav__label">Reports</span></a></li>
+                      </ul>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="wf-sidenav__foot">
+              <ul class="wf-sidenav__list">
+                <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">gear</span><span class="wf-sidenav__label">Settings</span></a></li>
+              </ul>
+            </div>
+          </nav>
+          <div class="pv-appframe__main">
+            <button class="wf-button wf-button--ghost wf-button--icon-only" type="button" data-wf-sidenav-toggle aria-controls="sn-1" aria-expanded="true"><span class="wf-icon" aria-hidden="true">sidebar-simple</span><span class="wf-sr-only">Navigation</span></button>
+            <div class="wf-placeholder"><span>Page content</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Collapsed</h3>
+      <p>Add <code>wf-sidenav--collapsed</code>. Hover or tab to an icon to see its tooltip. Child pages hide in the rail.</p>
+      <div class="pv-example pv-example--flush">
+        <div class="pv-appframe">
+          <nav class="wf-sidenav wf-sidenav--collapsed" id="sn-2" aria-label="Example: collapsed">
+            <div class="wf-sidenav__body">
+              <div class="wf-sidenav__section">
+                <ul class="wf-sidenav__list">
+                  <li><a class="wf-sidenav__link" href="#sidenav" aria-current="page"><span class="wf-icon wf-icon--filled" aria-hidden="true">house-fill</span><span class="wf-sidenav__label">Home</span></a></li>
+                  <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">tray</span><span class="wf-sidenav__label">Inbox</span><span class="wf-sidenav__badge">3<span class="wf-sr-only"> new</span></span></a></li>
+                  <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">calendar-blank</span><span class="wf-sidenav__label">Appointments</span></a></li>
+                </ul>
+              </div>
+              <div class="wf-sidenav__section">
+                <h3 class="wf-sidenav__heading" id="sn-2-h-records">Records</h3>
+                <ul class="wf-sidenav__list" aria-labelledby="sn-2-h-records">
+                  <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">folder-user</span><span class="wf-sidenav__label">Cases</span></a></li>
+                  <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">file-text</span><span class="wf-sidenav__label">Documents and verification requests</span></a></li>
+                  <li class="wf-sidenav__row">
+                    <a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">wrench</span><span class="wf-sidenav__label">Tools</span></a>
+                    <button class="wf-sidenav__disclose" type="button" aria-expanded="true" aria-controls="sn-2-tools"><span class="wf-icon" aria-hidden="true">caret-down</span><span class="wf-sr-only">Tools pages</span></button>
+                    <div class="wf-collapse" id="sn-2-tools">
+                      <ul class="wf-sidenav__list">
+                        <li><a class="wf-sidenav__link wf-sidenav__link--sub" href="#sidenav"><span class="wf-sidenav__label">Income calculator</span></a></li>
+                        <li><a class="wf-sidenav__link wf-sidenav__link--sub" href="#sidenav"><span class="wf-sidenav__label">Reports</span></a></li>
+                      </ul>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="wf-sidenav__foot">
+              <ul class="wf-sidenav__list">
+                <li><a class="wf-sidenav__link" href="#sidenav"><span class="wf-icon" aria-hidden="true">gear</span><span class="wf-sidenav__label">Settings</span></a></li>
+              </ul>
+            </div>
+          </nav>
+          <div class="pv-appframe__main">
+            <div class="wf-placeholder"><span>Page content</span></div>
+          </div>
         </div>
       </div>
     </section>

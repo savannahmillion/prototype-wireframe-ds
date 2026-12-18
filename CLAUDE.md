@@ -83,6 +83,8 @@ from the comment block at the top of each component CSS file.
   Filled: add `wf-icon--filled` and suffix the name with `-fill`
   (`house-fill`). Icon-only buttons need a `.wf-sr-only` text label. Only
   Regular and Fill are bundled; `house-bold` etc. will render as text.
+  One-letter names can't be ligatures, so the `x` icon is written as its
+  codepoint, `&#xE4F6;`.
   Material names from v0.1 map like this:
 
   | Material | Phosphor | Material | Phosphor |
@@ -92,7 +94,7 @@ from the comment block at the top of each component CSS file.
   | person | user | settings | gear |
   | calendar_today | calendar-blank | download / upload | download-simple / upload-simple |
   | add | plus | visibility | eye |
-  | close | x | error | warning-circle |
+  | close | x (write `&#xE4F6;`) | error | warning-circle |
   | delete | trash | warning | warning |
   | edit | pencil-simple | info | info |
   | arrow_forward / arrow_back | arrow-right / arrow-left | check_circle | check-circle |
@@ -100,23 +102,25 @@ from the comment block at the top of each component CSS file.
   | attach_money | currency-dollar | content_copy | copy |
   | share | share-network | | |
 
-## Components (v0.1)
+## Components
 
 | Component | File | Notes |
 |---|---|---|
 | Type hierarchy | base.css | `h1–h6` / `.wf-h1–6`, `.wf-display`, `.wf-lead`, `.wf-body-lg/-sm`, `.wf-overline` |
-| Buttons | button.css | primary (default), `--secondary`, `--outline`; `--danger` combines with any; `--sm`; `--icon-only`; `--block` |
+| Buttons | button.css | primary (default), `--secondary`, `--outline`, `--ghost`; `--danger` combines with any; `--sm`; `--icon-only`; `--block` |
 | Text input, textarea | form.css | label, hint, error, disabled, readonly, `--sm`; leading/trailing icon via `.wf-input-group` |
 | Select | form.css | native `<select class="wf-select">` |
 | Checkbox / radio | choice.css | `.wf-choice`, description, error, disabled, `--sm`, `--tile`, inline group |
 | Date picker | form.css | native `<input type="date" class="wf-input wf-input--date">`; `.wf-memorable-date` for birthdays |
-| Search | search.css | `--sm` (icon-only button), default, `--lg` |
+| Search | search.css | `--sm` (icon-only button), default, `--lg`; optional clear button (`.wf-search__field` + `.wf-search__clear`, needs JS) |
 | Dropdown menu | menu.css | `<details class="wf-menu">` disclosure; `--end`, `--sm` |
 | Alerts | alert.css | `--error`, `--warning`, `--info`, `--slim` |
 | Prototype banner | alert.css | `.wf-prototype-banner`, optional `--sticky` |
 | Header + nav | header-footer.css | X-box logo placeholder; `aria-current="page"` marks current link |
 | Footer | header-footer.css | link columns + bottom bar |
 | Placeholder | base.css | crossed-out box for images/charts/maps |
+| Collapse | base.css | `.wf-collapse` + `data-open`; animated show/hide in CSS, toggled by any button with `aria-controls` (JS) |
+| Side nav | sidenav.css | sections, headings, badge, parent row with child pages; `--collapsed` icon rail with tooltips (JS for toggle + tooltips) |
 
 ## Adding or changing a component
 
@@ -148,3 +152,13 @@ from the tokens. For a full audit, run axe-core with tags
 - Disabled text is #767676 (4.5:1). WCAG exempts disabled controls; hints on
   disabled fields stay full-contrast so people can read why.
 - No dark mode, on purpose (wireframes are light).
+- Motion: one token, `--wf-duration` (120ms, 0ms under reduced motion). Every
+  transition uses it, so reduced motion works everywhere for free. Don't add
+  a scale of durations or easings, and keep animation to things that explain
+  a change of state (opening, collapsing), never decoration.
+- No shadows, including flat offset ones (Savannah, 2026-12-18). Overlays
+  get a border instead.
+- Search-match highlighting is bold + underline, not yellow; yellow is
+  reserved for warnings and the prototype banner (2026-12-18).
+- Side nav came from the wp-nav-pitch prototype. Its fancier collapse
+  choreography (section dividers shrinking, half-speed fades) stayed there.

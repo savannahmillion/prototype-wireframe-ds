@@ -148,6 +148,9 @@
 
   --wf-container: 75rem;      /* 1200 */
 
+  --wf-sidenav-w: 16rem;      /* 256, side nav expanded */
+  --wf-sidenav-rail-w: 4.5rem; /* 72, side nav collapsed to icons */
+
   /* ---------- Borders & radius ---------- */
   --wf-border-1: 1px;
   --wf-border-2: 2px;

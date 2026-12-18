@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Side navigation
+   A vertical nav column for app-like prototypes, with an optional
+   collapsed mode that shows only icons (a "rail").
+
+   <nav class="wf-sidenav" id="sidenav" aria-label="Main">
+     <div class="wf-sidenav__body">
+       <div class="wf-sidenav__section">
+         <h2 class="wf-sidenav__heading" id="sn-work">Work</h2>
+         <ul class="wf-sidenav__list" aria-labelledby="sn-work">
+           <li><a class="wf-sidenav__link" href="#" aria-current="page">
+             <span class="wf-icon wf-icon--filled" aria-hidden="true">house-fill</span>
+             <span class="wf-sidenav__label">Home</span></a></li>
+           <li><a class="wf-sidenav__link" href="#">
+             <span class="wf-icon" aria-hidden="true">tray</span>
+             <span class="wf-sidenav__label">Inbox</span>
+             <span class="wf-sidenav__badge">3<span class="wf-sr-only"> new</span></span></a></li>
+         </ul>
+       </div>
+     </div>
+     <div class="wf-sidenav__foot"> …another .wf-sidenav__list… </div>
+   </nav>
+
+   Parent with child pages: a .wf-sidenav__row holds the parent link and a
+   .wf-sidenav__disclose button that opens a .wf-collapse (see base.css)
+   with a nested list of .wf-sidenav__link--sub links.
+
+   Current page: aria-current="page" on the link (bold, boxed, left bar),
+   and swap its icon for the -fill version.
+
+   Collapsing:
+   - Add .wf-sidenav--collapsed to show icons only. js/wireframe.js toggles
+     it from any button with data-wf-sidenav-toggle and
+     aria-controls="<the nav's id>", and keeps that button's
+     aria-expanded in sync (true = labels showing). It also shows the
+     link's label in a tooltip on hover or keyboard focus in the collapsed
+     nav (Esc hides it).
+   - Nothing is re-laid out: the contents keep their full width and get
+     clipped, labels fade, and only the highlight box shrinks. Labels stay
+     in the accessibility tree, so links keep their names when collapsed.
+   - The nav sets its own width (--wf-sidenav-w / --wf-sidenav-rail-w), so
+     put it in a flex row or an `auto` grid column next to the page.
+   ========================================================================== */
+
+.wf-sidenav {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: var(--wf-sidenav-w);
+  min-height: 0;
+  overflow: hidden;            /* fallback for browsers without overflow: clip */
+  overflow: clip;              /* unlike hidden, can't be scrolled sideways when a link gets focus */
+  background: var(--wf-color-bg-subtle);
+  border-right: var(--wf-border-1) solid var(--wf-color-border-strong);
+  transition: width var(--wf-duration) ease;
+}
+.wf-sidenav--collapsed { width: var(--wf-sidenav-rail-w); }
+
+/* Contents keep the expanded width in both states */
+.wf-sidenav__body,
+.wf-sidenav__foot { width: calc(var(--wf-sidenav-w) - var(--wf-border-1)); }
+
+.wf-sidenav__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--wf-space-3) var(--wf-space-2);
+}
+.wf-sidenav__foot {
+  flex: none;
+  padding: var(--wf-space-2);
+  border-top: var(--wf-border-1) solid var(--wf-color-border-subtle);
+}
+
+.wf-sidenav__section + .wf-sidenav__section {
+  margin-top: var(--wf-space-3);
+  padding-top: var(--wf-space-3);
+  border-top: var(--wf-border-1) solid var(--wf-color-border-subtle);
+}
+
+.wf-sidenav__heading {
+  display: flex;
+  align-items: center;
+  height: var(--wf-control-sm);     /* one line; long headings are clipped, keep them short */
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0 var(--wf-space-3);
+  font-family: var(--wf-font-sans);
+  font-size: var(--wf-text-sm);
+  font-weight: var(--wf-weight-semibold);
+  line-height: var(--wf-leading-snug);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wf-color-text-secondary);
+}
+
+.wf-sidenav__list { margin: 0; padding: 0; list-style: none; }
+.wf-sidenav__list li { margin: 0; max-width: none; }
+
+/* ---------- Links ---------- */
+
+.wf-sidenav__link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--wf-space-3);
+  width: 100%;
+  min-height: var(--wf-control-md);
+  /* 8px body padding + 16px puts the icon dead center of the 72px rail */
+  padding: 0 var(--wf-space-4);
+  color: var(--wf-color-text);
+  text-decoration: none;
+  border-radius: var(--wf-radius-md);
+}
+.wf-sidenav__link:visited { color: var(--wf-color-text); }
+
+/* The hover / current / focus box is drawn by ::after, so it can shrink to the
+   rail while the link itself never changes size (no rows jumping). */
+.wf-sidenav__link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  border-radius: var(--wf-radius-md);
+  transition: width var(--wf-duration) ease;
+}
+.wf-sidenav__link:hover::after,
+.wf-sidenav__link.is-hover::after { background: var(--wf-color-bg-muted); }
+.wf-sidenav__link:hover .wf-sidenav__label,
+.wf-sidenav__link.is-hover .wf-sidenav__label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--wf-border-1);
+  text-underline-offset: 0.2em;
+}
+.wf-sidenav__link:focus-visible,
+.wf-sidenav__link.is-focus { outline: none; }
+.wf-sidenav__link:focus-visible::after,
+.wf-sidenav__link.is-focus::after {
+  outline: var(--wf-focus-width) solid var(--wf-color-focus);
+  outline-offset: calc(var(--wf-focus-width) * -1);
+}
+
+/* Current page: bold + white box with a border + a bar on the left (never color alone) */
+.wf-sidenav__link[aria-current="page"],
+.wf-sidenav__link[aria-current="true"] { font-weight: var(--wf-weight-bold); }
+.wf-sidenav__link[aria-current="page"]::after,
+.wf-sidenav__link[aria-current="true"]::after {
+  background: var(--wf-color-bg);
+  box-shadow: inset 0 0 0 var(--wf-border-1) var(--wf-color-border-strong);
+}
+.wf-sidenav__link[aria-current="page"]::before,
+.wf-sidenav__link[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  top: var(--wf-space-2);
+  bottom: var(--wf-space-2);
+  left: calc(var(--wf-space-2) * -1);
+  width: var(--wf-border-4);
+  background: var(--wf-color-border-strong);
+  border-radius: 0 var(--wf-radius-sm) var(--wf-radius-sm) 0;
+}
+
+/* Long labels wrap instead of truncating */
+.wf-sidenav__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-block: var(--wf-space-2);
+  line-height: var(--wf-leading-snug);
+}
+
+.wf-sidenav__badge {
+  flex: none;
+  min-width: var(--wf-space-6);
+  padding: 0 var(--wf-space-2);
+  font-size: var(--wf-text-sm);
+  font-weight: var(--wf-weight-bold);
+  line-height: var(--wf-space-6);
+  text-align: center;
+  color: var(--wf-color-text-inverse);
+  background: var(--wf-color-bg-inverse);
+  border-radius: var(--wf-radius-pill);
+}
+
+/* ---------- Parent row with child pages ---------- */
+
+.wf-sidenav__row { position: relative; }
+.wf-sidenav__row > .wf-sidenav__link { padding-right: var(--wf-control-md); }
+.wf-sidenav__disclose {
+  position: absolute;
+  top: calc((var(--wf-control-md) - var(--wf-control-sm)) / 2);
+  right: var(--wf-space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wf-control-sm);
+  height: var(--wf-control-sm);
+  margin: 0;
+  padding: 0;
+  color: var(--wf-color-text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--wf-radius-md);
+  cursor: pointer;
+}
+.wf-sidenav__disclose:hover { color: var(--wf-color-text); background: var(--wf-color-bg-muted); }
+.wf-sidenav__disclose .wf-icon { font-size: var(--wf-icon-sm); transition: transform var(--wf-duration) ease; }
+.wf-sidenav__disclose[aria-expanded="false"] .wf-icon { transform: rotate(-90deg); }
+
+/* The clip would cut off the current-page bar, which sits 8px left of the link */
+.wf-sidenav__row > .wf-collapse > * {
+  margin-left: calc(var(--wf-space-2) * -1);
+  padding-left: var(--wf-space-2);
+}
+/* Child links line up with the parent's label: 16px padding + 24px icon + 12px gap */
+.wf-sidenav__link--sub {
+  gap: var(--wf-space-2);
+  padding-left: calc(var(--wf-space-4) + var(--wf-icon-md) + var(--wf-space-3));
+}
+
+/* ---------- Collapsed (icons only) ---------- */
+
+.wf-sidenav__label,
+.wf-sidenav__badge,
+.wf-sidenav__disclose {
+  transition: opacity var(--wf-duration) ease, visibility 0s linear 0s;
+}
+/* Opacity only, NOT visibility: labels must stay readable by screen readers,
+   or every link would be left with no name. */
+.wf-sidenav--collapsed .wf-sidenav__label,
+.wf-sidenav--collapsed .wf-sidenav__badge { opacity: 0; }
+/* Headings also fold away, so the icons below close up instead of leaving gaps */
+.wf-sidenav__heading { transition: height var(--wf-duration) ease, opacity var(--wf-duration) ease; }
+.wf-sidenav--collapsed .wf-sidenav__heading { height: 0; opacity: 0; }
+/* The caret is a control, so it also leaves the tab order */
+.wf-sidenav--collapsed .wf-sidenav__disclose {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--wf-duration) ease, visibility 0s linear var(--wf-duration);
+}
+/* Child pages hide in the rail (their parent's icon stands in) */
+.wf-sidenav--collapsed .wf-sidenav__row > .wf-collapse {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--wf-duration) ease, visibility 0s linear var(--wf-duration);
+}
+/* Only the highlight box shrinks: 72px rail − 8px padding on each side */
+.wf-sidenav--collapsed .wf-sidenav__link::after {
+  width: calc(var(--wf-sidenav-rail-w) - var(--wf-space-4));
+}
+
+/* ---------- Tooltip for the collapsed nav (placed by js/wireframe.js) ----------
+   One floating element, because the nav clips its own contents. It repeats
+   the link's name, so it is aria-hidden. The transparent left border bridges
+   the gap to the nav, so the pointer can move onto it (WCAG 1.4.13). */
+.wf-sidenav__tip {
+  position: fixed;
+  z-index: 200;
+  max-width: 20rem;
+  padding: var(--wf-space-1) var(--wf-space-3);
+  font-size: var(--wf-text-sm);
+  font-weight: var(--wf-weight-semibold);
+  line-height: var(--wf-leading-snug);
+  color: var(--wf-color-text-inverse);
+  background: var(--wf-color-bg-inverse);
+  background-clip: padding-box;
+  border-left: var(--wf-space-2) solid transparent;
+  border-radius: var(--wf-radius-md);
+  transform: translateY(-50%);
+}
+.wf-sidenav__tip[hidden] { display: none; }
+
+/* The nav toggle stays flat while open; a pressed look would read as stuck */
+.wf-button[data-wf-sidenav-toggle][aria-expanded="true"] { background: var(--_bg); border-color: var(--_border); }
+.wf-button[data-wf-sidenav-toggle]:hover { background: var(--_bg-hover); border-color: var(--_border-hover); }
