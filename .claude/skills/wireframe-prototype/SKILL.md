@@ -29,6 +29,12 @@ kit in `wireframe/`. It finds the kit in this repository or bundled with the
 skill, and otherwise downloads it from GitHub. It refuses to write to a folder
 that already has files in it.
 
+**Every prototype keeps its own copy of the kit.** Never link to the live
+GitHub Pages site or to the repository's `css/` folder instead. A copy works
+offline, and a prototype that has been shared or tested does not change when
+the kit is restyled. To move a prototype to a newer kit, do it only when the
+user asks: replace its `wireframe/` folder with a fresh one.
+
 Default destination: `prototypes/<short-name>/` in the current project.
 If the current project is the design system's own repository, anything merged
 to `main` is published on its public GitHub Pages site. Say so before the
